@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$PUMPBACK — The Agent That Buys Itself</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:#fff;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:#1a1a1a}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:99;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(0,0,0,.92);backdrop-filter:blur(16px);border-bottom:1px solid #0f0f0f}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.brand-name{font-size:17px;font-weight:900;letter-spacing:-.4px;color:#fff}
+.brand-name b{color:#22c55e}
+.nav-r{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:8px 18px;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;border:none;transition:all .15s}
+.pill-green{background:#22c55e;color:#000}
+.pill-green:hover{background:#16a34a}
+.pill-ghost{color:#444;background:transparent}
+.pill-ghost:hover{color:#fff;background:#0f0f0f}
+.pill-outline{background:transparent;color:#fff;border:1px solid #1e1e1e}
+.pill-outline:hover{background:#0f0f0f;border-color:#333}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 80px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(#0c0c0c 1px,transparent 1px),linear-gradient(90deg,#0c0c0c 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 65% 55% at 50% 50%,black 20%,transparent 100%)}
+.hero-glow{position:absolute;width:800px;height:500px;background:radial-gradient(ellipse,rgba(34,197,94,.12) 0%,transparent 60%);left:50%;top:50%;transform:translate(-50%,-52%);pointer-events:none}
+
+.live-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(34,197,94,.3);background:rgba(34,197,94,.07);border-radius:100px;padding:5px 14px 5px 10px;font-size:10px;font-weight:700;color:#22c55e;letter-spacing:.1em;text-transform:uppercase;margin-bottom:32px;position:relative}
+.dot{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+h1.hero-h{font-size:clamp(54px,10.5vw,122px);font-weight:900;letter-spacing:-.05em;line-height:.92;margin-bottom:26px;position:relative}
+h1.hero-h .g{color:#22c55e}
+h1.hero-h .dim{color:#1c1c1c}
+
+.hero-sub{font-size:clamp(15px,1.9vw,19px);color:#4a4a4a;max-width:540px;line-height:1.7;margin-bottom:40px;position:relative}
+.hero-sub b{color:#888}
+
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:60px;position:relative}
+
+.stat-strip{display:flex;border:1px solid #111;border-radius:14px;overflow:hidden;background:#050505;position:relative}
+.s-item{padding:18px 32px;text-align:center;border-right:1px solid #111}
+.s-item:last-child{border-right:none}
+.s-n{font-size:26px;font-weight:800;color:#22c55e;letter-spacing:-.03em}
+.s-l{font-size:10px;color:#2d2d2d;text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+
+/* TICKER */
+.ticker{overflow:hidden;border-top:1px solid #0c0c0c;border-bottom:1px solid #0c0c0c;background:#030303;padding:9px 0}
+.ticker-t{display:flex;gap:52px;animation:slide 22s linear infinite;width:max-content;white-space:nowrap}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.t-item{font-size:11px;font-weight:700;color:#22c55e;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.t-item span{color:#1e1e1e}
+
+/* SECTIONS */
+.sec{padding:96px 24px}
+.wrap{max-width:1080px;margin:0 auto}
+.stag{font-size:10px;font-weight:800;color:#22c55e;text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px}
+.stitle{font-size:clamp(28px,4.5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:14px}
+.stitle b{color:#22c55e}
+.ssub{font-size:14px;color:#3a3a3a;line-height:1.75;max-width:500px;margin-bottom:48px}
+
+/* FLOW */
+.flow-bg{background:#030303;border-top:1px solid #0c0c0c;border-bottom:1px solid #0c0c0c}
+.flow-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #111;border-radius:14px;overflow:hidden}
+@media(max-width:800px){.flow-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.flow-grid{grid-template-columns:1fr}}
+.flow-step{padding:30px 26px;border-right:1px solid #111;background:#050505;position:relative;transition:background .2s}
+.flow-step:last-child{border-right:none}
+.flow-step:hover{background:#080808}
+.flow-step::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#22c55e,transparent);opacity:0;transition:opacity .3s}
+.flow-step:hover::before{opacity:1}
+.fs-n{font-size:9px;font-weight:800;color:#22c55e;letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px}
+.fs-ic{font-size:24px;margin-bottom:12px}
+.fs-h{font-size:13px;font-weight:800;margin-bottom:8px}
+.fs-p{font-size:12px;color:#2d2d2d;line-height:1.7}
+.fs-p b{color:#444}
+
+/* LOOP */
+.loop-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:760px){.loop-wrap{grid-template-columns:1fr}}
+.loop-diagram{position:relative;display:flex;flex-direction:column;gap:0;border:1px solid #111;border-radius:14px;overflow:hidden;background:#030303}
+.ld-row{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid #0e0e0e;transition:background .2s}
+.ld-row:last-child{border-bottom:none}
+.ld-row:hover{background:#070707}
+.ld-left{display:flex;align-items:center;gap:12px}
+.ld-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;background:#0d0d0d;border:1px solid #161616;flex-shrink:0}
+.ld-label{font-size:12px;font-weight:700;color:#888}
+.ld-sub{font-size:10px;color:#2a2a2a;margin-top:2px}
+.ld-arrow{color:#22c55e;font-size:13px;font-weight:900}
+.ld-val{font-size:13px;font-weight:800;color:#22c55e}
+
+.loop-copy h2{font-size:clamp(28px,4vw,46px);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin-bottom:16px}
+.loop-copy h2 b{color:#22c55e}
+.loop-copy p{font-size:14px;color:#3d3d3d;line-height:1.8;margin-bottom:14px}
+.loop-copy p b{color:#666}
+
+/* FEAT GRID */
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#0e0e0e;border:1px solid #0e0e0e;border-radius:14px;overflow:hidden}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.fg{grid-template-columns:1fr}}
+.fc{padding:28px;background:#040404;transition:background .2s;position:relative;overflow:hidden}
+.fc:hover{background:#070707}
+.fc::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#22c55e,transparent);opacity:0;transition:opacity .3s}
+.fc:hover::after{opacity:1}
+.fc-ic{width:38px;height:38px;border-radius:9px;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.12);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:14px}
+.fc h4{font-size:13px;font-weight:800;margin-bottom:6px}
+.fc p{font-size:12px;color:#2d2d2d;line-height:1.7}
+
+/* CTA */
+.cta{padding:110px 24px;text-align:center;position:relative;overflow:hidden;border-top:1px solid #0c0c0c}
+.cta-glow{position:absolute;width:700px;height:300px;background:radial-gradient(ellipse,rgba(34,197,94,.07) 0%,transparent 70%);left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta h2{font-size:clamp(40px,8vw,88px);font-weight:900;letter-spacing:-.05em;line-height:.92;margin-bottom:18px;position:relative}
+.cta h2 b{color:#22c55e}
+.cta p{font-size:15px;color:#3d3d3d;margin-bottom:36px;position:relative}
+
+footer{padding:24px 28px;border-top:1px solid #0c0c0c;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ft-n{font-size:14px;font-weight:900;color:#fff}
+.ft-n b{color:#22c55e}
+.ft-copy{font-size:11px;color:#1e1e1e}
+.ft-links{display:flex;gap:18px}
+.ft-links a{font-size:11px;color:#2a2a2a;text-decoration:none;transition:color .15s}
+.ft-links a:hover{color:#22c55e}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#">
+    <span class="brand-name">$PUMP<b>BACK</b></span>
+  </a>
+  <div class="nav-r">
+    <a class="pill pill-ghost" href="#how">How it works</a>
+    <a class="pill pill-ghost" href="#loop">The loop</a>
+    <a class="pill pill-green" href="https://pump.fun" target="_blank">Buy $PUMPBACK →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="live-badge"><span class="dot"></span>Live · pump.fun Tokenized Agent</div>
+
+  <h1 class="hero-h">
+    The agent<br>
+    that buys<br>
+    <span class="g">itself.</span>
+  </h1>
+  <p class="hero-sub">
+    $PUMPBACK is a <b>pump.fun tokenized AI agent.</b> Every time someone uses the agent, the revenue automatically buys back $PUMPBACK — on-chain, every time, forever.
+  </p>
+  <div class="hero-btns">
+    <a class="pill pill-green" href="https://pump.fun" target="_blank" style="font-size:14px;padding:13px 26px">Buy $PUMPBACK →</a>
+    <a class="pill pill-outline" href="#how" style="font-size:14px;padding:13px 26px">How it works</a>
+  </div>
+  <div class="stat-strip">
+    <div class="s-item">
+      <div class="s-n">100%</div>
+      <div class="s-l">Revenue → buybacks</div>
+    </div>
+    <div class="s-item">
+      <div class="s-n">On-chain</div>
+      <div class="s-l">Every transaction</div>
+    </div>
+    <div class="s-item">
+      <div class="s-n">∞</div>
+      <div class="s-l">Buys forever</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-t">
+    <div class="t-item">⬆ Agent used → buyback triggered <span>0.3 SOL</span></div>
+    <div class="t-item">🔥 $PUMPBACK bought + burned <span>14,200 tokens</span></div>
+    <div class="t-item">⬆ Agent used → buyback triggered <span>0.5 SOL</span></div>
+    <div class="t-item">📈 Supply deflating <span>every use</span></div>
+    <div class="t-item">⬆ Agent used → buyback triggered <span>0.2 SOL</span></div>
+    <div class="t-item">🔥 $PUMPBACK bought + burned <span>9,800 tokens</span></div>
+    <div class="t-item">⬆ Agent used → buyback triggered <span>0.8 SOL</span></div>
+    <div class="t-item">📈 More users = more buys <span>always</span></div>
+    <!-- loop -->
+    <div class="t-item">⬆ Agent used → buyback triggered <span>0.3 SOL</span></div>
+    <div class="t-item">🔥 $PUMPBACK bought + burned <span>14,200 tokens</span></div>
+    <div class="t-item">⬆ Agent used → buyback triggered <span>0.5 SOL</span></div>
+    <div class="t-item">📈 Supply deflating <span>every use</span></div>
+    <div class="t-item">⬆ Agent used → buyback triggered <span>0.2 SOL</span></div>
+    <div class="t-item">🔥 $PUMPBACK bought + burned <span>9,800 tokens</span></div>
+    <div class="t-item">⬆ Agent used → buyback triggered <span>0.8 SOL</span></div>
+    <div class="t-item">📈 More users = more buys <span>always</span></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="flow-bg sec" id="how">
+  <div class="wrap">
+    <div class="stag">How it works</div>
+    <h2 class="stitle">Use the agent.<br><b>Fuel the token.</b></h2>
+    <p class="ssub">The flywheel is simple. Every interaction with PumpBack creates a buy. No manual pumping. No team wallets. The agent does it itself.</p>
+    <div class="flow-grid">
+      <div class="flow-step">
+        <div class="fs-n">01</div>
+        <div class="fs-ic">🤖</div>
+        <div class="fs-h">User pays the agent</div>
+        <p class="fs-p">Someone uses PumpBack's AI service and pays in <b>SOL or USDC</b> via the pump.fun agent payment system.</p>
+      </div>
+      <div class="flow-step">
+        <div class="fs-n">02</div>
+        <div class="fs-ic">⚡</div>
+        <div class="fs-h">Revenue collected on-chain</div>
+        <p class="fs-p">Payment lands <b>on-chain, instantly.</b> Every transaction is verified and logged — no middlemen, no custody.</p>
+      </div>
+      <div class="flow-step">
+        <div class="fs-n">03</div>
+        <div class="fs-ic">⬆</div>
+        <div class="fs-h">Auto buyback executes</div>
+        <p class="fs-p">The agent automatically uses that revenue to <b>buy $PUMPBACK</b> on the open market. Real buy pressure. Every time.</p>
+      </div>
+      <div class="flow-step">
+        <div class="fs-n">04</div>
+        <div class="fs-ic">🔥</div>
+        <div class="fs-h">Tokens burned forever</div>
+        <p class="fs-p">Bought tokens go straight to the <b>burn address.</b> Supply shrinks. Every holder benefits. The loop never stops.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE LOOP -->
+<section class="sec" id="loop">
+  <div class="wrap">
+    <div class="loop-wrap">
+      <div class="loop-diagram">
+        <div class="ld-row">
+          <div class="ld-left">
+            <div class="ld-icon">🤖</div>
+            <div>
+              <div class="ld-label">Agent used</div>
+              <div class="ld-sub">User runs PumpBack</div>
+            </div>
+          </div>
+          <div class="ld-arrow">↓</div>
+        </div>
+        <div class="ld-row">
+          <div class="ld-left">
+            <div class="ld-icon">💳</div>
+            <div>
+              <div class="ld-label">Payment received</div>
+              <div class="ld-sub">SOL / USDC · on-chain</div>
+            </div>
+          </div>
+          <div class="ld-arrow">↓</div>
+        </div>
+        <div class="ld-row">
+          <div class="ld-left">
+            <div class="ld-icon">⬆</div>
+            <div>
+              <div class="ld-label">$PUMPBACK bought</div>
+              <div class="ld-sub">Open market · pump.fun</div>
+            </div>
+          </div>
+          <div class="ld-arrow">↓</div>
+        </div>
+        <div class="ld-row">
+          <div class="ld-left">
+            <div class="ld-icon">🔥</div>
+            <div>
+              <div class="ld-label">Tokens burned</div>
+              <div class="ld-sub">Supply ↓ · Price ↑</div>
+            </div>
+          </div>
+          <div class="ld-arrow">↓</div>
+        </div>
+        <div class="ld-row" style="background:rgba(34,197,94,.04)">
+          <div class="ld-left">
+            <div class="ld-icon" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.2)">📈</div>
+            <div>
+              <div class="ld-label" style="color:#22c55e">Holders win</div>
+              <div class="ld-sub">More users = more buys = more value</div>
+            </div>
+          </div>
+          <div class="ld-val">∞</div>
+        </div>
+      </div>
+
+      <div class="loop-copy">
+        <div class="stag">The flywheel</div>
+        <h2>More users.<br><b>More buybacks.</b><br>More value.</h2>
+        <p>This isn't a promise — it's a <b>smart contract.</b> The buyback loop is baked into the agent's payment flow. No team intervention required. No "we'll do buybacks eventually." It happens automatically, every single use.</p>
+        <p>As PumpBack grows its user base, the buyback volume <b>scales linearly with usage.</b> The more useful the agent becomes, the more $PUMPBACK gets bought and burned.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+          <a class="pill pill-green" href="https://pump.fun" target="_blank" style="font-size:13px;padding:11px 22px">Buy $PUMPBACK →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" style="background:#030303;border-top:1px solid #0c0c0c;border-bottom:1px solid #0c0c0c" id="features">
+  <div class="wrap">
+    <div class="stag">Why $PUMPBACK</div>
+    <h2 class="stitle">Built different.<br><b>Buys different.</b></h2>
+    <p class="ssub">Most tokens rely on hype. $PUMPBACK relies on utility. Every use is a buy.</p>
+    <div class="fg">
+      <div class="fc">
+        <div class="fc-ic">🤖</div>
+        <h4>Real utility, real buys</h4>
+        <p>PumpBack isn't just a meme. It's an agent people actually use — which means actual revenue, actual buybacks.</p>
+      </div>
+      <div class="fc">
+        <div class="fc-ic">⛓️</div>
+        <h4>Fully on-chain</h4>
+        <p>Every payment, every buyback, every burn is a public Solana transaction. No trust required. Verify it yourself.</p>
+      </div>
+      <div class="fc">
+        <div class="fc-ic">🔥</div>
+        <h4>Deflationary by design</h4>
+        <p>No mint authority. Burned tokens can never return. Supply only ever goes down — never up.</p>
+      </div>
+      <div class="fc">
+        <div class="fc-ic">⚡</div>
+        <h4>Instant buybacks</h4>
+        <p>No delay. No manual execution. The moment a payment clears, the buyback fires. Solana fast.</p>
+      </div>
+      <div class="fc">
+        <div class="fc-ic">📈</div>
+        <h4>Usage = price pressure</h4>
+        <p>Every user of the agent is indirectly a buyer of $PUMPBACK. Growth is directly linked to token value.</p>
+      </div>
+      <div class="fc">
+        <div class="fc-ic">🪙</div>
+        <h4>pump.fun native</h4>
+        <p>Launched on pump.fun. Tokenized under the pump.fun agent framework. Transparent, verifiable, fair launch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-glow"></div>
+  <div style="position:relative;max-width:700px;margin:0 auto">
+    <h2>Every use is<br>a <b>buy order.</b></h2>
+    <p>The agent runs. The agent buys. The token goes up. Simple.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="pill pill-green" href="https://pump.fun" target="_blank" style="font-size:14px;padding:13px 26px">Buy $PUMPBACK on pump.fun →</a>
+      <a class="pill pill-outline" href="https://x.com/PumpBackBot" target="_blank" style="font-size:14px;padding:13px 26px">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Follow on X
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="ft-n">$PUMP<b>BACK</b></span>
+  <span class="ft-copy">© 2025 PumpBack · Built on Solana · pump.fun tokenized agent · Not financial advice</span>
+  <div class="ft-links">
+    <a href="https://pump.fun" target="_blank">pump.fun</a>
+    <a href="https://x.com/PumpBackBot" target="_blank">X</a>
+  </div>
+</footer>
+
+</body>
+</html>
